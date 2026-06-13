@@ -1,0 +1,70 @@
+/* Guardlens Dashboard - Pure CSS, zero external dependencies */
+
+.guardlens-dashboard { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1200px; }
+.guardlens-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid #c3c4c7; }
+.guardlens-logo { width: 48px; height: 48px; }
+.guardlens-header h1 { font-size: 24px; font-weight: 600; margin: 0; color: #1d2327; }
+.guardlens-header h1 span { font-weight: 400; font-size: 14px; color: #646970; display: block; margin-top: 4px; }
+
+.guardlens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.guardlens-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 20px; }
+.guardlens-card h2 { font-size: 13px; font-weight: 600; color: #646970; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 15px 0; }
+
+.guardlens-status-badge { display: inline-block; padding: 6px 14px; border-radius: 3px; font-weight: 600; font-size: 13px; text-transform: uppercase; }
+.guardlens-status-badge.learning { background: #f0f6fc; color: #0969da; }
+.guardlens-status-badge.predicting { background: #dafbe1; color: #1a7f37; }
+.guardlens-status-badge.healing { background: #fff8c5; color: #7d4e00; }
+.guardlens-card p { margin: 10px 0 0; font-size: 13px; color: #3c434a; }
+
+.guardlens-score-ring { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border: 4px solid #dcdcde; border-radius: 50%; margin: 0 auto; }
+.guardlens-score-value { font-size: 28px; font-weight: 700; }
+.guardlens-score-value.guardlens-green { color: #1a7f37; border-color: #1a7f37; }
+.guardlens-score-value.guardlens-amber { color: #b35900; border-color: #b35900; }
+.guardlens-score-value.guardlens-red { color: #cf222e; border-color: #cf222e; }
+
+.guardlens-accuracy-value { font-size: 32px; font-weight: 700; color: #0969da; }
+
+.guardlens-ghost-status { font-weight: 600; font-size: 14px; color: #646970; }
+.guardlens-ghost-status.active { color: #1a7f37; }
+
+.guardlens-section { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 20px; margin-bottom: 20px; }
+.guardlens-section h2 { font-size: 16px; font-weight: 600; margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 1px solid #f0f0f1; }
+
+.guardlens-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.guardlens-form { display: inline-block; margin: 0; }
+
+.guardlens-table { width: 100%; border-collapse: collapse; }
+.guardlens-table th { text-align: left; padding: 10px; font-size: 12px; font-weight: 600; color: #646970; text-transform: uppercase; border-bottom: 1px solid #c3c4c7; }
+.guardlens-table td { padding: 10px; font-size: 13px; border-bottom: 1px solid #f0f0f1; }
+.guardlens-table tr:hover { background: #f6f7f7; }
+.guardlens-row-success { background: #f6fef9; }
+.guardlens-row-failed { background: #fff8f6; }
+
+.guardlens-form-inline { display: inline-block; margin: 0; }
+.guardlens-result { padding: 12px 15px; margin-bottom: 20px; border-radius: 4px; font-weight: 500; }
+.guardlens-result.guardlens-success { background: #dafbe1; color: #1a7f37; border: 1px solid #1a7f37; }
+.guardlens-result.guardlens-error { background: #ffebe9; color: #cf222e; border: 1px solid #cf222e; }
+
+.guardlens-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #c3c4c7; text-align: center; font-size: 12px; color: #646970; }
+
+/* Whisper Alerts */
+.guardlens-whisper-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.guardlens-whisper-dot.guardlens-green { background: #1a7f37; }
+.guardlens-whisper-dot.guardlens-amber { background: #d4a017; animation: guardlens-pulse-amber 2s infinite; }
+.guardlens-whisper-dot.guardlens-red { background: #cf222e; animation: guardlens-pulse-red 2s infinite; }
+
+@keyframes guardlens-pulse-amber {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(212, 160, 23, 0); }
+}
+@keyframes guardlens-pulse-red {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(207, 34, 46, 0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(207, 34, 46, 0); }
+}
+
+@media screen and (max-width: 782px) {
+  .guardlens-grid { grid-template-columns: 1fr; }
+  .guardlens-actions { flex-direction: column; }
+  .guardlens-form { width: 100%; }
+  .guardlens-form .button { width: 100%; }
+}
